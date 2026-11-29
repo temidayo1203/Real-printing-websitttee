@@ -1,3 +1,13 @@
+@font-face { font-family: "Goga"; src: url("/fonts/goga/GogaTest-Thin-BF6646d5d8040a9.otf"); font-weight: 100; }
+@font-face { font-family: "Goga"; src: url("/fonts/goga/GogaTest-Extralight-BF6646d5d82fb83.otf"); font-weight: 200; }
+@font-face { font-family: "Goga"; src: url("/fonts/goga/GogaTest-Light-BF6646d5d84c8a2.otf"); font-weight: 300; }
+@font-face { font-family: "Goga"; src: url("/fonts/goga/GogaTest-Regular-BF6646d5d84f69b.otf"); font-weight: 400; }
+@font-face { font-family: "Goga"; src: url("/fonts/goga/GogaTest-Medium-BF6646d5d84754e.otf"); font-weight: 500; }
+@font-face { font-family: "Goga"; src: url("/fonts/goga/GogaTest-Semibold-BF6646d5d8544cf.otf"); font-weight: 600; }
+@font-face { font-family: "Goga"; src: url("/fonts/goga/GogaTest-Bold-BF6646d5d83c978.otf"); font-weight: 700; }
+@font-face { font-family: "Goga"; src: url("/fonts/goga/GogaTest-Extrabold-BF6646d5d7d0a2b.otf"); font-weight: 800; }
+@font-face { font-family: "Goga"; src: url("/fonts/goga/GogaTest-Black-BF6646d5d78e551.otf"); font-weight: 900; }
+
 :root {
   --ink: #1a1a1a;
   --ink-soft: #4f4f4f;
@@ -7,7 +17,7 @@
   --navy: #1b1b3e;
   --lime: #e2f326;
   --line: #e4e4e8;
-  --serif: "Bitter", Georgia, serif;
+  --serif: "Goga", Georgia, serif;
 }
 
 * { box-sizing: border-box; }
