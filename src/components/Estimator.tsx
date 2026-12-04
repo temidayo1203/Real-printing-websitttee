@@ -128,7 +128,8 @@ export default function Estimator() {
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    if (!msgs.length && !thinking && !p) return;
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [msgs, thinking, p]);
 
   const remoteToParsed = (d: any, local: Parsed, prev: Parsed | null): Parsed => ({
