@@ -455,11 +455,18 @@ button, input, select { font: inherit; }
 .footer-col h4 { font-size: 13px; font-weight: 600; color: #a3a09a; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 18px; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
 .footer-col li a, .footer-col li span { font-size: 14px; color: #8f8d88; transition: color .28s ease, transform .28s ease; display: inline-block; }
-/* hover spotlight: hovered column lights up, the rest dim */
-.footer-top:hover .footer-col { opacity: .38; }
-.footer-top .footer-col:hover { opacity: 1; border-left-color: rgba(255,255,255,.14); }
-.footer-col:hover li a, .footer-col:hover li span { color: #e8e6e2; }
-.footer-col a:hover { color: #fff !important; text-decoration: none; transform: translateX(4px); }
+/* hover spotlight: hovered column lights up, the rest dim — desktop only */
+@media (hover: hover) and (min-width: 821px) {
+  .footer-top:hover .footer-col { opacity: .38; }
+  .footer-top .footer-col:hover { opacity: 1; border-left-color: rgba(255,255,255,.14); }
+  .footer-col:hover li a, .footer-col:hover li span { color: #e8e6e2; }
+  .footer-col a:hover { color: #fff; transform: translateX(4px); }
+}
+@media (max-width: 820px) {
+  .footer-col { padding-left: 0; border-left: none; }
+  .footer-col li a, .footer-col li span { color: #e8e6e2; }
+  .footer-col a:active { color: #fff; }
+}
 .footer-bottom {
   border-top: 1px solid #2a2a2a; padding-top: 28px;
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
