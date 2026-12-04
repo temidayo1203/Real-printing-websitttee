@@ -221,7 +221,7 @@ export default function Estimator() {
     <section className="est" id="project-estimator">
       <div className="aq-head">
         <span className="aq-badge">
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4L6 0z" fill="#2563eb"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#2563eb"><path d="M13 2 4.5 13.5h6L9 22l8.5-11.5h-6L13 2z"/></svg>
           Instant AI quote
         </span>
         <h2>Describe it.<br /><em>Get a quote.</em></h2>
@@ -233,7 +233,7 @@ export default function Estimator() {
         ) : (
           <div key={i} className="aq-ai">
             <span className="aq-ai-icon">
-              <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4L6 0z" fill="#2563eb"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><circle cx="9" cy="12" r="1.1" fill="#2563eb" stroke="none"/><circle cx="13" cy="12" r="1.1" fill="#2563eb" stroke="none"/><circle cx="17" cy="12" r="1.1" fill="#2563eb" stroke="none"/></svg>
             </span>
             <p>{m.text}</p>
           </div>
@@ -243,7 +243,7 @@ export default function Estimator() {
       {thinking && (
         <div className="aq-ai">
           <span className="aq-ai-icon">
-            <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4L6 0z" fill="#2563eb"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><circle cx="9" cy="12" r="1.1" fill="#2563eb" stroke="none"/><circle cx="13" cy="12" r="1.1" fill="#2563eb" stroke="none"/><circle cx="17" cy="12" r="1.1" fill="#2563eb" stroke="none"/></svg>
           </span>
           <p className="aq-thinking">Thinking</p>
         </div>
