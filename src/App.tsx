@@ -41,8 +41,8 @@ export default function App() {
     <>
       <main>
         <HeroNew />
-        <Statement />
         <ProductsNew />
+        <Statement />
         <Steps />
         <Testimonials />
         <Estimator />
