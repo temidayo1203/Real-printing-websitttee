@@ -1036,11 +1036,11 @@ button, input, select { font: inherit; }
   filter: drop-shadow(0 1px 1px rgba(0,0,0,.28));
   animation: santa-sway 3.4s ease-in-out infinite;
 }
-.wordmark::after { width: 19px; height: 17px; left: 11px; top: -9px; }
-.brand::after { width: 24px; height: 22px; left: 14px; top: -12px; }
+.wordmark::after { width: 18px; height: 16px; left: 10px; top: -5px; }
+.brand::after { width: 23px; height: 21px; left: 13px; top: -7px; }
 @keyframes santa-sway {
-  0%, 100% { transform: rotate(-20deg); }
-  50% { transform: rotate(-9deg); }
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(8deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .wordmark::after, .brand::after { animation: none; transform: rotate(-12deg); }
