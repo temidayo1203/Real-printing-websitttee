@@ -21,6 +21,40 @@ const SERVICES: [string, string][] = [
   ["Company wears", ICON('<path d="M6 3l-3.5 3 2 2.3L6 7.2V16h8V7.2l1.5 1.1 2-2.3L14 3h-2.5a1.5 1.5 0 0 1-3 0H6z"/><path d="M10 9v5M8.5 10.5h3"/>')],
 ];
 
+/* Seasonal: christmas light string + snow (remove after the season) */
+const XMAS_COLORS = ["#ff5252", "#4d79ff", "#ffd24d", "#3ddc84", "#c264ff"];
+
+function XmasLights({ w, h, swags, dip }: { w: number; h: number; swags: number; dip: number }) {
+  const wires: string[] = [];
+  const bulbs: { x: number; y: number; c: string; k: number }[] = [];
+  const seg = w / swags;
+  for (let s = 0; s < swags; s++) {
+    const x0 = s * seg, x1 = (s + 1) * seg, cx = (x0 + x1) / 2;
+    wires.push(`M ${x0} 0 Q ${cx} ${dip} ${x1} 0`);
+    const n = 7;
+    for (let k = 1; k < n; k++) {
+      const t = k / n, u = 1 - t;
+      bulbs.push({
+        x: u * u * x0 + 2 * u * t * cx + t * t * x1,
+        y: 2 * u * t * dip,
+        c: XMAS_COLORS[(s * n + k) % XMAS_COLORS.length],
+        k: s * n + k,
+      });
+    }
+  }
+  return (
+    <svg className="xmas-lights" viewBox={`0 0 ${w} ${h}`} width="100%" aria-hidden="true">
+      {wires.map((d, i) => <path key={i} d={d} />)}
+      {bulbs.map((b) => (
+        <g key={b.k} className="xb" style={{ animationDelay: `${((b.k * 0.37) % 2.6).toFixed(2)}s` }}>
+          <line x1={b.x} y1={b.y} x2={b.x} y2={b.y + 8} />
+          <ellipse cx={b.x} cy={b.y + 13} rx={4.4} ry={6.4} fill={b.c} style={{ filter: `drop-shadow(0 0 5px ${b.c})` }} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const EXAMPLES = [
   "e.g 300 tote bags for our launch event",
   "e.g 50 branded t-shirts for my team",
@@ -104,6 +138,9 @@ export default function HeroNew() {
     window.open(whatsappLink(`Hi Real Printing! ${msg.startsWith("Hi") ? msg : `I'd like to print: ${msg}`}`), "_blank", "noopener");
   };
 
+  const lights = { w: 1440, h: 120, swags: 5, dip: 130 };
+  const lightsM = { w: 430, h: 80, swags: 2, dip: 110 };
+
   return (
     <section className="hero-n" id="top">
       <header className="topbar">
@@ -167,9 +204,12 @@ export default function HeroNew() {
       </div>
       <img className="tile tile-bottles" src="/photos/figma/bottles-cutout.png" alt="Printed water bottles" />
       <img className="tile tile-tote" src="/photos/figma/hero-tote-card.jpg" alt="Printed tote bag" />
+      <XmasLights {...lights} />
       </div>
+      <div className="snow" aria-hidden="true" />
 
       <div className="hero-mobile">
+        <XmasLights {...lightsM} />
         <header className="hm-top">
           <a className="wordmark" href="#top">
             <img src="/photos/figma/logo-mark.svg" alt="" className="rmark" />
