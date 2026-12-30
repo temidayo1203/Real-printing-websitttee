@@ -150,42 +150,6 @@ button, input, select { font: inherit; }
 .tile-tote { left: 1284px; top: 321px; width: 236px; height: 185px; }
 .tile-tote, .tile-cap { border-radius: 10px; }
 
-/* ---------- Seasonal: christmas lights + snow (remove after the season) ---------- */
-.xmas-lights { position: absolute; left: 0; top: 46px; pointer-events: none; z-index: 4; display: block; }
-.hero-mobile .xmas-lights { top: 50px; z-index: 2; }
-.xmas-lights path { fill: none; stroke: rgba(20,20,30,.4); stroke-width: 1.8; }
-.xmas-lights line { stroke: rgba(20,20,30,.45); stroke-width: 1.5; }
-.xmas-lights .xb { animation: xb-twinkle 2.6s ease-in-out infinite; }
-@keyframes xb-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
-
-.snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 6; }
-.snow::before, .snow::after { content: ""; position: absolute; inset: 0; background-repeat: repeat; }
-.snow::before {
-  background-image:
-    radial-gradient(2.2px 2.2px at 30px 40px, rgba(125,146,185,.8) 50%, transparent 51%),
-    radial-gradient(1.6px 1.6px at 160px 100px, rgba(125,146,185,.55) 50%, transparent 51%),
-    radial-gradient(2.6px 2.6px at 250px 30px, rgba(125,146,185,.65) 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 320px 120px, rgba(125,146,185,.5) 50%, transparent 51%);
-  background-size: 360px 160px;
-  animation: snow-a 16s linear infinite;
-}
-.snow::after {
-  background-image:
-    radial-gradient(1.4px 1.4px at 60px 20px, rgba(125,146,185,.5) 50%, transparent 51%),
-    radial-gradient(1.9px 1.9px at 140px 130px, rgba(125,146,185,.6) 50%, transparent 51%),
-    radial-gradient(1.2px 1.2px at 230px 80px, rgba(125,146,185,.45) 50%, transparent 51%),
-    radial-gradient(1.7px 1.7px at 330px 60px, rgba(125,146,185,.55) 50%, transparent 51%),
-    radial-gradient(1.3px 1.3px at 410px 150px, rgba(125,146,185,.5) 50%, transparent 51%);
-  background-size: 430px 200px;
-  animation: snow-b 24s linear infinite;
-  opacity: .8;
-}
-@keyframes snow-a { to { background-position: 40px 1600px; } }
-@keyframes snow-b { to { background-position: -50px 1600px; } }
-@media (prefers-reduced-motion: reduce) {
-  .snow::before, .snow::after, .xmas-lights .xb { animation: none; }
-}
-
 /* ================= STATEMENT (Wireframe-39) ================= */
 .statement-wrap { position: relative; height: 300vh; }
 .statement {
